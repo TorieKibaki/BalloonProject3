@@ -57,6 +57,17 @@ public class PlayerControllerX : MonoBehaviour
             playerAudio.PlayOneShot(moneySound, 1.0f);
             Destroy(other.gameObject);
         }
+
+        else if (other.gameObject.CompareTag("Money"))
+        {
+            // Move particle system to player's position
+            fireworksParticle.transform.position = transform.position;
+            fireworksParticle.Play();
+
+            playerAudio.PlayOneShot(moneySound, 1.0f);
+            Destroy(other.gameObject);
+        }
+
         // Ground bounce (bonus)
         else if (other.gameObject.CompareTag("Ground"))
         {
